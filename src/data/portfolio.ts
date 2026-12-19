@@ -84,8 +84,6 @@ export interface ServiceItem {
   imageAlt: string;
   /** Four pieces of HK's own work floating around the card, one per capability. */
   satellites: [ServiceSatellite, ServiceSatellite, ServiceSatellite, ServiceSatellite];
-  /** Stock photo credit (Unsplash License — attribution optional, kept for reference). */
-  credit?: { name: string; url: string };
 }
 
 const IMG = "/assets/images";
@@ -98,15 +96,14 @@ export const SERVICES: ServiceItem[] = [
     tab: "Ad Design",
     description:
       "Scroll-stopping ad creatives built around one clear idea — designed to sell the product and look good doing it.",
-    imageSrc: "/assets/images/services/ads-design-desk.webp",
-    imageAlt: "Colour swatches, pens and sketches on a designer’s desk",
+    imageSrc: "/assets/images/services/ads-design.webp",
+    imageAlt: "ADNOC Oasis filtered-coffee ad shown on a tablet",
     satellites: [
       { label: "Social Ads", src: `${IMG}/poster-cosmic.webp`, alt: "Cosmic social ad", ratio: 0.8 },
       { label: "Print", src: `${IMG}/poster-pearls-academy.webp`, alt: "Pearls Academy print poster", ratio: 0.8 },
       { label: "Key Visuals", src: `${IMG}/poster-hk-freelance-1.webp`, alt: "ADNOC Oasis campaign key visual", ratio: 0.8 },
       { label: "Product Posters", src: `${IMG}/poster-suzhi.webp`, alt: "Suzhi product poster", ratio: 0.8 },
     ],
-    credit: { name: "Andy Brown", url: "https://unsplash.com/photos/8dgFq8Vbelo" },
   },
   {
     id: "video",
@@ -115,14 +112,13 @@ export const SERVICES: ServiceItem[] = [
     description:
       "From planning the shoot to the final cut — pacing, colour and sound shaped so every second earns its place.",
     imageSrc: "/assets/images/services/video-production.webp",
-    imageAlt: "Cinema camera rig on a film set",
+    imageAlt: "Video edit timeline open on an iMac",
     satellites: [
       { label: "Shoot", src: `${VID}/wobble-final.webp`, alt: "Still from the Wobble film", ratio: 0.75 },
       { label: "Edit", src: `${VID}/tommy-taylor-re-edit.webp`, alt: "Still from the Tommy Taylor re-edit", ratio: 4 / 3 },
       { label: "Colour & Sound", src: `${VID}/tectra-x-onam.webp`, alt: "Still from Tectra x Onam", ratio: 0.75 },
       { label: "Ad Films", src: `${VID}/snap-contact.webp`, alt: "Still from the Snap Contact ad", ratio: 0.75 },
     ],
-    credit: { name: "Cemrecan Yurtman", url: "https://unsplash.com/photos/DBP9Lj_CBFM" },
   },
   {
     id: "script",
@@ -130,15 +126,14 @@ export const SERVICES: ServiceItem[] = [
     tab: "Scripts",
     description:
       "Stories written for the screen — ad films and reels with a hook in the first second and a reason to stay till the end.",
-    imageSrc: "/assets/images/services/script-clapperboard.webp",
-    imageAlt: "Close-up of a film clapperboard",
+    imageSrc: "/assets/images/services/script-writing.webp",
+    imageAlt: "Typewriter with a page titled “Script Writing”",
     satellites: [
       { label: "Concepts", src: `${IMG}/poster-gen7.webp`, alt: "GEN7 campaign concept", ratio: 0.8 },
       { label: "Scripts", src: `${VID}/snap-contact.webp`, alt: "Still from the Snap Contact reel", ratio: 0.75 },
       { label: "Storyboards", src: `${VID}/tipu-sultan-grid-trend.webp`, alt: "Grid layout from the Tipu Sultan reel", ratio: 4 / 3 },
       { label: "Hooks", src: `${VID}/launch-promo-vertical.webp`, alt: "Opening title of a launch promo", ratio: 0.75 },
     ],
-    credit: { name: "Amjith S", url: "https://unsplash.com/photos/xZv946pldqc" },
   },
   {
     id: "motion",
@@ -147,14 +142,13 @@ export const SERVICES: ServiceItem[] = [
     description:
       "Type, logos and ideas brought to life with motion that feels intentional, rhythmic and on-brand.",
     imageSrc: "/assets/images/services/motion-graphics.webp",
-    imageAlt: "Iridescent 3D render of glass blocks",
+    imageAlt: "Motion graphics project open in After Effects on an iMac",
     satellites: [
       { label: "Kinetic Type", src: `${VID}/gen7-launch-promo.webp`, alt: "Kinetic type frame from the GEN7 launch promo", ratio: 0.75 },
       { label: "Logo Animation", src: `${IMG}/logo-gen7.webp`, alt: "GEN7 logo", ratio: 1, fit: "contain" },
       { label: "Explainers", src: `${VID}/tectra-ad-reel.webp`, alt: "Animated frame from the Tectra ad reel", ratio: 0.75 },
       { label: "Motion Ads", src: `${VID}/tectra-x-onam.webp`, alt: "Frame from Tectra x Onam", ratio: 0.75 },
     ],
-    credit: { name: "and machines", url: "https://unsplash.com/photos/2yClsTFXIcE" },
   },
   {
     id: "brand",
@@ -163,14 +157,13 @@ export const SERVICES: ServiceItem[] = [
     description:
       "Identities with a point of view — logos, colour and type that stay recognisable across every touchpoint.",
     imageSrc: "/assets/images/services/brand-identity.webp",
-    imageAlt: "Stationery flat lay with a gold pen",
+    imageAlt: "Suzhi hibiscus hair oil and shampoo packaging",
     satellites: [
       { label: "Logo", src: `${IMG}/logo-tipu.webp`, alt: "Tipu Sultan logo", ratio: 1, fit: "contain" },
       { label: "Visual System", src: `${IMG}/poster-gen7.webp`, alt: "GEN7 brand poster", ratio: 0.8 },
       { label: "Guidelines", src: `${IMG}/poster-adnoc-oasis.webp`, alt: "ADNOC Oasis logo lockup", ratio: 1, fit: "contain" },
       { label: "Brand Campaigns", src: `${IMG}/poster-hk-freelance-1.webp`, alt: "ADNOC Oasis campaign poster", ratio: 0.8 },
     ],
-    credit: { name: "Volodymyr Hryshchenko", url: "https://unsplash.com/photos/U00ZXRlR3YE" },
   },
   {
     id: "content",
@@ -179,14 +172,13 @@ export const SERVICES: ServiceItem[] = [
     description:
       "Consistent, native content for Instagram and YouTube — made for the feed, built to grow an audience.",
     imageSrc: "/assets/images/services/content-creation.webp",
-    imageAlt: "Smartphone on a tripod recording a creator",
+    imageAlt: "Sony cinema camera with a shotgun microphone",
     satellites: [
       { label: "Reels", src: `${VID}/snap-contact.webp`, alt: "Snap Contact reel", ratio: 0.75 },
       { label: "Shorts", src: `${VID}/launch-promo-vertical.webp`, alt: "Vertical launch promo", ratio: 0.75 },
       { label: "Carousels", src: `${IMG}/poster-cosmic.webp`, alt: "Cosmic carousel post", ratio: 0.8 },
       { label: "Creator Content", src: `${VID}/wobble-final.webp`, alt: "Wobble street film", ratio: 0.75 },
     ],
-    credit: { name: "Detail .co", url: "https://unsplash.com/photos/RtHTiKnZ_tk" },
   },
 ];
 
