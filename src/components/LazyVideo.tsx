@@ -43,6 +43,7 @@ export function LazyVideo({
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [inView, setInView] = useState(false);
   const [hasEnteredOnce, setHasEnteredOnce] = useState(false);
+  const [isNear, setIsNear] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(false);
 
@@ -78,6 +79,28 @@ export function LazyVideo({
     return () => observer.disconnect();
   }, [autoPlayOnView, isActive, checkViewport]);
 
+  // Warm-up: once the video is within about a screen of the viewport, mount it and let the
+  // browser fetch its header and first frames, so playback starts without a wait
+  useEffect(() => {
+    if (!hasVideo || isNear) return;
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setIsNear(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setIsNear(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "100% 0px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [hasVideo, isNear]);
+
   const controlled = isActive !== undefined;
   const visible = checkViewport ? inView : true;
   const shouldPlay =
@@ -85,6 +108,7 @@ export function LazyVideo({
   const shouldMountVideo =
     hasVideo &&
     (shouldPlay ||
+      isNear ||
       (checkViewport
         ? hasEnteredOnce && (controlled ? preload !== "none" : true)
         : preload !== "none"));
@@ -166,7 +190,7 @@ export function LazyVideo({
           loop
           playsInline
           disableRemotePlayback
-          preload={shouldPlay ? "auto" : preload}
+          preload={shouldPlay ? "auto" : preload === "none" && isNear ? "metadata" : preload}
           poster={asset(posterSrc)}
           onPlaying={() => setIsPlaying(true)}
           onError={() => setIsPlaying(false)}

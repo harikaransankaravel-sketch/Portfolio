@@ -108,6 +108,7 @@ export function Contact({
                 sizes="(max-width: 640px) 100vw, 360px"
                 hasVideo={reelHasVideo}
                 autoPlayOnView
+                alwaysMuted
               />
               {/* The whole reel opens the YouTube channel; the sound button stays above this link */}
               <a
