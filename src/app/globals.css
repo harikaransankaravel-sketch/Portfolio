@@ -232,7 +232,8 @@ button {
   gap: calc(5.69 * var(--u));
   font-size: calc(14.225 * var(--u));
   line-height: normal;
-  letter-spacing: 0.02em;
+  letter-spacing: calc(0.02em + var(--u));
+  text-transform: uppercase;
   white-space: nowrap;
 }
 
@@ -264,6 +265,8 @@ button {
   font-weight: 400;
   font-size: calc(40 * var(--u));
   line-height: normal;
+  letter-spacing: var(--u);
+  text-transform: uppercase;
   color: var(--c-white);
 }
 
@@ -288,7 +291,7 @@ button {
   transform: translateX(-50%);
   font-size: calc(32 * var(--u));
   line-height: normal;
-  letter-spacing: 0.72em;
+  letter-spacing: calc(0.72em + var(--u));
   text-align: center;
   text-transform: uppercase;
   white-space: nowrap;
@@ -1760,9 +1763,10 @@ button {
   .hero__tagline {
     top: auto;
     bottom: calc(48 * var(--u));
-    font-size: calc(22 * var(--u));
-    letter-spacing: 0.5em;
-    margin-right: -0.5em;
+    /* shrinks on narrow tablets so the tracked-out line stays on screen */
+    font-size: min(calc(22 * var(--u)), 2.55vw);
+    letter-spacing: calc(0.5em + var(--u));
+    margin-right: calc(-0.5em - var(--u));
   }
 
   .intro__statement {
@@ -1827,9 +1831,9 @@ button {
   }
 
   .hero__tagline {
-    font-size: calc(14 * var(--u));
-    letter-spacing: 0.35em;
-    margin-right: -0.35em;
+    font-size: calc(12 * var(--u));
+    letter-spacing: calc(0.35em + var(--u));
+    margin-right: calc(-0.35em - var(--u));
   }
 
   .intro__sticky {
@@ -1937,31 +1941,9 @@ button {
     font-size: calc(14 * var(--u));
   }
 
-  /* Floating samples become a 2 × 2 grid under the tabs */
+  /* Mobile: just the card stack and tabs, no sample cards below */
   .svc-sats {
-    position: static;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: calc(22 * var(--u)) calc(14 * var(--u));
-    width: 100%;
-    max-width: calc(420 * var(--u));
-    padding-top: calc(10 * var(--u));
-  }
-
-  .svc-sat {
-    position: relative;
-    left: auto;
-    top: auto;
-    width: auto;
-  }
-
-  .svc-sat__frame {
-    transform: rotate(calc(var(--rz) * 0.6deg));
-  }
-
-  .svc-sat__media {
-    height: auto;
-    aspect-ratio: 4 / 3;
+    display: none;
   }
 }
 
@@ -2031,6 +2013,7 @@ button {
   display: flex;
   font-family: var(--f-logo);
   font-size: calc(20 * var(--u));
+  letter-spacing: calc(0.5 * var(--u));
   line-height: normal;
   white-space: nowrap;
   color: var(--c-white);
