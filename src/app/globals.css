@@ -774,6 +774,39 @@ button {
   color: rgba(1, 0, 0, 0.8);
 }
 
+.posters__dots {
+  display: none;
+}
+
+.posters__dot {
+  position: relative;
+  width: calc(8 * var(--u));
+  height: calc(8 * var(--u));
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+  transition: width 0.35s var(--ease-out), background-color 0.35s var(--ease-out);
+}
+
+/* Bigger invisible tap area around each small dot */
+.posters__dot::after {
+  content: "";
+  position: absolute;
+  inset: calc(-12 * var(--u)) calc(-5 * var(--u));
+}
+
+.posters__dot.is-active {
+  width: calc(22 * var(--u));
+  background: var(--c-black);
+}
+
+.posters__dot:focus-visible {
+  outline: 2px solid var(--c-black);
+  outline-offset: 3px;
+}
+
 .poster__year {
   font-weight: 300;
   font-size: calc(15 * var(--u));
@@ -1846,15 +1879,49 @@ button {
     line-height: 1.5;
   }
 
+  /* Phones: posters become a horizontal, auto-advancing carousel */
+  .posters {
+    gap: calc(24 * var(--u));
+  }
+
+  .posters__grid {
+    flex-direction: row;
+    gap: calc(14 * var(--u));
+    width: calc(100% + 2 * var(--gutter));
+    margin: 0 calc(-1 * var(--gutter));
+    padding: 0 var(--gutter);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 var(--gutter);
+    scrollbar-width: none;
+  }
+
+  .posters__grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* The desktop column group dissolves so every poster is a slide */
+  .posters__group {
+    display: contents;
+  }
+
   .posters__row {
-    justify-content: center !important;
+    flex: 0 0 80%;
+    justify-content: flex-start !important;
+    scroll-snap-align: start;
   }
 
   .poster {
     width: 100%;
-    max-width: calc(365.625 * var(--u));
-    /* Stacked in one column on phones: keep only the pan inside each frame */
+    /* No vertical drift in the strip: keep only the pan inside each frame */
     transform: none;
+  }
+
+  .posters__dots {
+    display: flex;
+    align-self: center;
+    gap: calc(8 * var(--u));
   }
 
   .poster__media {
