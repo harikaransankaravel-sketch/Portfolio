@@ -3,11 +3,12 @@ import type { NextConfig } from "next";
 /**
  * Static export targets:
  *  - GITHUB_PAGES=true  -> static export under /HK-Portfolio (.github/workflows/deploy.yml)
- *  - STATIC_EXPORT=true -> static export at root / (Cloudflare Pages + custom domain)
+ *  - Cloudflare (WORKERS_CI=1 / CF_PAGES=1) or STATIC_EXPORT=true -> static export at root /
  * Locally (dev / next start) the site runs as a normal Next.js app at /.
  */
 const isGitHubPages = process.env.GITHUB_PAGES === "true";
-const isStaticExport = process.env.STATIC_EXPORT === "true" || isGitHubPages;
+const isCloudflare = process.env.WORKERS_CI === "1" || process.env.CF_PAGES === "1";
+const isStaticExport = process.env.STATIC_EXPORT === "true" || isGitHubPages || isCloudflare;
 const basePath = isGitHubPages ? "/HK-Portfolio" : "";
 
 const securityHeaders: NextConfig["headers"] = async () => [
