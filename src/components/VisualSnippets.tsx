@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronRightIcon } from "@/components/Icons";
 import { LazyVideo } from "@/components/LazyVideo";
 import { INITIAL_SNIPPET_INDEX, type SnippetItem } from "@/data/portfolio";
+import { readUnitPx } from "@/lib/unit";
 
 export interface ResolvedSnippetItem extends SnippetItem {
   videoSrc: string;
@@ -81,12 +82,14 @@ export function VisualSnippets({ items }: VisualSnippetsProps) {
     const fit = () => {
       const vw = viewportRef.current?.clientWidth || window.innerWidth;
       const vh = window.innerHeight;
-      const k = Math.min(1, vw / 900, vh / 810);
-      const stageH = 810 * k;
+      // The stage is sized in CSS scale units (--u); fit it in those units
+      const u = readUnitPx();
+      const k = Math.min(1, vw / (900 * u), vh / (810 * u));
+      const stageH = 810 * u * k;
       const holdPx = Math.round(Math.min(Math.max(vh * 0.52, 320), 540));
 
       setScale(k);
-      setGlassClipPath(buildGlassClipPath(vw, stageH, k));
+      setGlassClipPath(buildGlassClipPath(vw, stageH, k * u));
       setPinHeight(vh + holdPx);
       updateLandedState();
     };

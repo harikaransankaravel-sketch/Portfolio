@@ -417,7 +417,7 @@ export function CinematicReveal() {
                       src={item.src}
                       alt={item.alt}
                       fill
-                      sizes="(max-width: 640px) 220px, 380px"
+                      sizes="(max-width: 640px) 220px, (max-width: 1024px) 380px, 25vw"
                       quality={82}
                       loading="lazy"
                     />
@@ -433,7 +433,7 @@ export function CinematicReveal() {
                       src={item.src}
                       alt={item.alt}
                       fill
-                      sizes="(max-width: 640px) 220px, 380px"
+                      sizes="(max-width: 640px) 220px, (max-width: 1024px) 380px, 25vw"
                       quality={82}
                       loading="lazy"
                     />

@@ -372,7 +372,7 @@ export function Services() {
                     src={item.imageSrc}
                     alt={item.imageAlt}
                     fill
-                    sizes="(max-width: 720px) 90vw, 400px"
+                    sizes="(max-width: 720px) 90vw, (max-width: 1024px) 400px, 26vw"
                     quality={85}
                   />
                   <span className="svc-card__notch" aria-hidden="true">
@@ -448,7 +448,7 @@ export function Services() {
                           className={`svc-sat__img${on ? " is-on" : ""}${s.fit === "contain" ? " is-contain" : ""}`}
                           aria-hidden={!on}
                         >
-                          <Image src={s.src} alt={on ? s.alt : ""} fill sizes="200px" quality={80} />
+                          <Image src={s.src} alt={on ? s.alt : ""} fill sizes="(max-width: 1024px) 200px, 13vw" quality={80} />
                         </div>
                       );
                     })}

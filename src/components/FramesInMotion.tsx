@@ -403,7 +403,7 @@ export function FramesInMotion({ items }: FramesInMotionProps) {
                         src={item.videoSrc}
                         posterSrc={item.posterSrc}
                         alt={`${item.title} video showcase`}
-                        sizes="(max-width: 1024px) 92vw, 1240px"
+                        sizes="(max-width: 1024px) 92vw, 81vw"
                         hasVideo={item.hasVideo}
                         isActive={isVideoRevealed}
                         checkViewport={false}
@@ -425,7 +425,7 @@ export function FramesInMotion({ items }: FramesInMotionProps) {
                           width={item.brand.width}
                           height={item.brand.height}
                           quality={85}
-                          sizes="280px"
+                          sizes="(max-width: 1024px) 280px, 18vw"
                           priority
                         />
                       </div>

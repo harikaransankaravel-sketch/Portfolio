@@ -307,14 +307,14 @@ export function Hero() {
         <Image
           ref={portraitRef}
           className="hero__portrait"
-          src="/assets/images/hero-portrait.webp"
+          src="/assets/images/hero-portrait-black.webp"
           width={830}
           height={700}
           alt="Portrait of HK in a black suit"
           priority
           fetchPriority="high"
           quality={85}
-          sizes="(max-width: 640px) 150vw, (max-width: 1024px) 680px, 830px"
+          sizes="(max-width: 640px) 150vw, (max-width: 1024px) 680px, 54vw"
         />
 
         <p className="hero__tagline">{SITE_CONFIG.heroTagline}</p>

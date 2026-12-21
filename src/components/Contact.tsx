@@ -105,7 +105,7 @@ export function Contact({
                 src={reelVideoSrc}
                 posterSrc={reelPosterSrc}
                 alt={reelTitle}
-                sizes="(max-width: 640px) 100vw, 360px"
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 360px, 24vw"
                 hasVideo={reelHasVideo}
                 autoPlayOnView
                 alwaysMuted

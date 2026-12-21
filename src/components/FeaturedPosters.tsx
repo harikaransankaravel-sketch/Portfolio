@@ -29,7 +29,7 @@ function PosterCard({ poster, still = false }: { poster: PosterItem; still?: boo
               height={457}
               alt={poster.alt}
               quality={82}
-              sizes="(max-width: 640px) 100vw, 366px"
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 366px, 24vw"
               loading="lazy"
             />
           </div>
